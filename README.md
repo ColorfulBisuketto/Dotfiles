@@ -49,7 +49,7 @@ sudo pacman -S git stow
 ```bash
 git clone https://github.com/ColorfulBisuketto/Dotfiles.git ~/Dotfiles
 cd ~/Dotfiles
-rm -rf ./.git
+rm -rf .git
 ```
 
 ### Deploy Configurations
@@ -136,6 +136,7 @@ The `Scripts/` directory contains small utilities intended for regular use. Thes
 | `kompress-pdf.sh` | Compresses PDF files using Ghostscript. Accepts an input file and an optional output filename. |
 | `take-screenshot.sh` | Takes screenshots of a selected area or the currently focused monitor. Copies the image to the clipboard and provides notification actions for viewing, opening the folder, or deleting the screenshot. |
 | `toggle-blue-light-filter.sh` | Toggles the Hyprsunset color temperature between 6000 K and 2500 K. |
+| `check-sha256.sh` | Checks the sha256 checksum for a single file. |
 
 ### Usage
 
@@ -190,6 +191,7 @@ Some scripts rely on external applications or desktop-specific utilities.
 | `kompress-pdf.sh` | `ghostscript` |
 | `take-screenshot.sh` | `grim`, `slurp`, `hyprctl`, `wl-clipboard`, `libnotify`, `uwsm`, `xdg-utils`, `gio` |
 | `toggle-blue-light-filter.sh` | `hyprctl`, `hyprsunset` |
+| `check-sha256.sh` | `sha256sum` |
 
 Some scripts are specifically designed for Hyprland and may require adjustments when used in other desktop environments.
 
