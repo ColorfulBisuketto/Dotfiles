@@ -243,6 +243,8 @@ hl.window_rule({
 	},
 	suppress_event = "fullscreen maximize",
 	float = true,
+	center = true,
+	size = { 960, 540 }, -- qHD resolution
 })
 hl.window_rule({
 	name = "zen-Picture-in-Picture",
