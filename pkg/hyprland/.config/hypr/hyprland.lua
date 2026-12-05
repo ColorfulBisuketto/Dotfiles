@@ -139,7 +139,7 @@ hl.gesture({
 
 -- Applications
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(vars.terminal))
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(vars.terminal, { float = true, move = { 0, 0 } }))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(vars.terminal, { float = true, size = { 960, 540 }, center = true }))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
 
 -- Window / Session controls

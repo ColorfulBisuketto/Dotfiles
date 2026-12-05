@@ -1,0 +1,6 @@
+background-opacity = 0.65
+background-opacity-cells = true
+theme = Catppuccin Mocha
+background-blur = 1
+shell-integration = fish
+
