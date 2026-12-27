@@ -56,14 +56,14 @@ hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))
 
 -- Media keys
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd(ipc .. "media toggle"))
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"), { repeating = true})
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"), { repeating = true})
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"), { repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"), { repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"))
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("hyprctl hyprsunset gamma +1%"), { repeating = true})
-hl.bind("SHIFT + XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up eDP-1 1%"), { repeating = true})
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("hyprctl hyprsunset gamma +1%"), { repeating = true })
+hl.bind("SHIFT + XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up eDP-1 1%"), { repeating = true })
 hl.bind("CONTROL + XF86MonBrightnessUp", hl.dsp.exec_cmd("brightness.sh bright"))
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("hyprctl hyprsunset gamma -1%"), { repeating = true})
-hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down eDP-1 1%"), { repeating = true})
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("hyprctl hyprsunset gamma -1%"), { repeating = true })
+hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down eDP-1 1%"), { repeating = true })
 hl.bind("CONTROL + XF86MonBrightnessDown", hl.dsp.exec_cmd("brightness.sh dark"))
 hl.bind("XF86Sleep", hl.dsp.exec_cmd("systemctl sleep"))
 
@@ -84,7 +84,7 @@ hl.monitor({
 	mode = "1920x1080@144.03Hz",
 	position = "0x0",
 	scale = 1.20,
-	vrr = 2,
+	vrr = 0,
 })
 hl.monitor({
 	output = vars.secondaryMonitorDesc,
@@ -178,16 +178,32 @@ hl.bind(mainMod .. " + SHIFT + UP", hl.dsp.window.move({ direction = "u" }))
 hl.bind(mainMod .. " + SHIFT + DOWN", hl.dsp.window.move({ direction = "d" }))
 
 -- Resize with Keyboard
-hl.bind(mainMod .. " + CONTROL + LEFT", hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true})
-hl.bind(mainMod .. " + CONTROL + RIGHT", hl.dsp.window.resize({ x = 50, y = 0, relative = true }), { repeating = true})
-hl.bind(mainMod .. " + CONTROL + UP", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true})
-hl.bind(mainMod .. " + CONTROL + DOWN", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true})
+hl.bind(mainMod .. " + CONTROL + LEFT", hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CONTROL + RIGHT", hl.dsp.window.resize({ x = 50, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CONTROL + UP", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CONTROL + DOWN", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true })
 
 -- Move with Keyboard (just a bit)
-hl.bind(mainMod .. " + CONTROL + SHIFT + LEFT", hl.dsp.window.move({ x = -50, y = 0, relative = true }), { repeating = true})
-hl.bind(mainMod .. " + CONTROL + SHIFT + RIGHT", hl.dsp.window.move({ x = 50, y = 0, relative = true }), { repeating = true})
-hl.bind(mainMod .. " + CONTROL + SHIFT + UP", hl.dsp.window.move({ x = 0, y = -50, relative = true }), { repeating = true})
-hl.bind(mainMod .. " + CONTROL + SHIFT + DOWN", hl.dsp.window.move({ x = 0, y = 50, relative = true }), { repeating = true})
+hl.bind(
+	mainMod .. " + CONTROL + SHIFT + LEFT",
+	hl.dsp.window.move({ x = -50, y = 0, relative = true }),
+	{ repeating = true }
+)
+hl.bind(
+	mainMod .. " + CONTROL + SHIFT + RIGHT",
+	hl.dsp.window.move({ x = 50, y = 0, relative = true }),
+	{ repeating = true }
+)
+hl.bind(
+	mainMod .. " + CONTROL + SHIFT + UP",
+	hl.dsp.window.move({ x = 0, y = -50, relative = true }),
+	{ repeating = true }
+)
+hl.bind(
+	mainMod .. " + CONTROL + SHIFT + DOWN",
+	hl.dsp.window.move({ x = 0, y = 50, relative = true }),
+	{ repeating = true }
+)
 
 -- Special workspace (scratchpad)
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
@@ -201,7 +217,6 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind("CONTROL + SHIFT + S", hl.dsp.exec_cmd("take-screenshot.sh area"))
 hl.bind("CONTROL + SHIFT + ALT + S", hl.dsp.exec_cmd("take-screenshot.sh screen"))
 
-
 -- Touchpad toggle From https://github.com/Maviya13/hyprlandlua-touchpad-toggle/blob/4795ada9f9c816887663da3efc1060a1ed95f932/README.md
 local touchpad = true
 
@@ -214,14 +229,11 @@ hl.bind("XF86TouchpadToggle", function()
 	})
 
 	if touchpad then
-		hl.exec_cmd("notify-send 'Touchpad Enabled'") 
+		hl.exec_cmd("notify-send 'Touchpad Enabled'")
 	else
 		hl.exec_cmd("notify-send 'Touchpad Disabled'")
 	end
-
 end)
-
-
 
 -- Wondowrules
 
@@ -321,4 +333,3 @@ hl.window_rule({
 
 	border_size = 0,
 })
-
