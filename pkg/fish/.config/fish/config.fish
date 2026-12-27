@@ -4,3 +4,7 @@ if status is-interactive
 end
 
 set fish_greeting ""
+
+if type direnv 2&>/dev/null
+    direnv hook fish | source
+end
