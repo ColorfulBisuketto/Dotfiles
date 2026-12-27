@@ -1,3 +1,3 @@
 function ls --description 'alias ls=ls --color=auto'
-    command ls --color=auto $argv
+    command ls --color=auto --human-readable $argv
 end
