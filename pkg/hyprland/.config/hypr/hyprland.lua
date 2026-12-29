@@ -79,6 +79,23 @@ hl.window_rule({
 local vars = require("vars")
 local fun = require("helpers")
 
+---@param bind_table table<HL.LayoutNamespace, HL.Dispatcher>
+---@return fun()
+local function layout_bind(bind_table)
+	return function()
+		local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+		if not workspace then
+			return
+		end
+
+		local layout = workspace.tiled_layout
+
+		if bind_table[layout] then
+			hl.dispatch(bind_table[layout])
+		end
+	end
+end
+
 hl.monitor({
 	output = vars.mainMonitorDesc,
 	mode = "1920x1080@144.03Hz",
@@ -115,6 +132,12 @@ hl.config({
 	cursor = {
 		no_hardware_cursors = 1,
 	},
+	general = {
+		layout = "scrolling",
+	},
+	dwindle = {
+		preserve_split = true,
+	},
 })
 
 hl.device({
@@ -139,7 +162,7 @@ hl.gesture({
 
 -- Applications
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(vars.terminal))
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(vars.terminal, { float = true, size = { 960, 540 }, center = true }))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(vars.terminal .. "--title=Ghostty-Floating"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
 
 -- Window / Session controls
@@ -154,6 +177,28 @@ hl.bind(mainMod .. " + CONTROL + V", hl.dsp.exec_cmd(ipc .. "panel-toggle clipbo
 hl.bind(mainMod .. " + V", hl.dsp.window.float())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
+
+hl.bind(
+	mainMod .. " + J",
+	layout_bind({
+		scrolling = hl.dsp.layout("center"), -- Scrolling: swap column with left one
+		dwindle = hl.dsp.layout("togglesplit"), -- Dwindle: swap window split
+		monocle = hl.dsp.layout("cycleprev"), -- Monocle and master: cycle prev window
+		master = hl.dsp.layout("cycleprev"),
+	})
+)
+
+hl.bind(mainMod .. " + ALT + V", function()
+	local window = hl.get_active_window()
+	if not window then
+		return
+	end
+
+	hl.dispatch(hl.dsp.window.cycle_next({
+		floating = not window.floating,
+		tiled = window.floating,
+	}))
+end, { description = "Switch focus between tiled and floating windows" })
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + LEFT", hl.dsp.focus({ direction = "l" }))
@@ -213,6 +258,27 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:mag
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
+-- Cycle layout
+hl.bind(mainMod .. " + TAB", function()
+	local layouts = { "scrolling", "dwindle", "master", "monocle" }
+	local next_layout
+
+	local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+	if not workspace then
+		return
+	end
+
+	for i = 1, #layouts do
+		if layouts[i] == workspace.tiled_layout then
+			next_layout = layouts[i % #layouts + 1]
+			goto dispatch
+		end
+	end
+
+	::dispatch::
+	hl.workspace_rule({ workspace = workspace.addressable_name, layout = next_layout })
+end)
+
 -- Custom stuff
 hl.bind("CONTROL + SHIFT + S", hl.dsp.exec_cmd("take-screenshot.sh area"))
 hl.bind("CONTROL + SHIFT + ALT + S", hl.dsp.exec_cmd("take-screenshot.sh screen"))
@@ -235,7 +301,7 @@ hl.bind("XF86TouchpadToggle", function()
 	end
 end)
 
--- Wondowrules
+-- Workspace rules
 
 hl.workspace_rule({
 	workspace = "1",
@@ -247,6 +313,8 @@ hl.workspace_rule({
 	monitor = vars.secondaryMonitorDesc,
 	default = true,
 })
+
+-- Wondowrules
 
 hl.window_rule({
 	name = "floating-tui-settings",
@@ -266,6 +334,15 @@ hl.window_rule({
 	},
 
 	float = true,
+})
+hl.window_rule({
+	name = "floating-terminal",
+	match = {
+		initial_title = "Ghostty-Floating",
+	},
+	float = true,
+	center = true,
+	size = "960 540",
 })
 
 hl.window_rule({
