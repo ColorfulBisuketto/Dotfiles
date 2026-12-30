@@ -61,10 +61,10 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"), { repeati
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"))
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("hyprctl hyprsunset gamma +1%"), { repeating = true })
 hl.bind("SHIFT + XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up eDP-1 1%"), { repeating = true })
-hl.bind("CONTROL + XF86MonBrightnessUp", hl.dsp.exec_cmd("brightness.sh bright"))
+hl.bind("CONTROL + XF86MonBrightnessUp", hl.dsp.exec_cmd("brightness.sh increase"))
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("hyprctl hyprsunset gamma -1%"), { repeating = true })
 hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down eDP-1 1%"), { repeating = true })
-hl.bind("CONTROL + XF86MonBrightnessDown", hl.dsp.exec_cmd("brightness.sh dark"))
+hl.bind("CONTROL + XF86MonBrightnessDown", hl.dsp.exec_cmd("brightness.sh decrease"))
 hl.bind("XF86Sleep", hl.dsp.exec_cmd("systemctl sleep"))
 
 -- Noctalia Settings
